@@ -1,18 +1,19 @@
 import 'dart:convert';
 
 import 'package:bd_address_picker/bd_address_picker.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 void main() {
   runApp(const BdAddressExampleApp());
 }
 
-enum _DemoThemePreset {
+enum DemoThemePreset {
   emerald('Emerald', Color(0xFF006A4E), Brightness.light),
   indigo('Indigo', Color(0xFF3949AB), Brightness.light),
   darkGold('Dark Gold', Color(0xFFD4AF37), Brightness.dark);
 
-  const _DemoThemePreset(this.label, this.seedColor, this.brightness);
+  const DemoThemePreset(this.label, this.seedColor, this.brightness);
   final String label;
   final Color seedColor;
   final Brightness brightness;
@@ -26,7 +27,7 @@ class BdAddressExampleApp extends StatefulWidget {
 }
 
 class _BdAddressExampleAppState extends State<BdAddressExampleApp> {
-  _DemoThemePreset _preset = _DemoThemePreset.emerald;
+  DemoThemePreset _preset = DemoThemePreset.emerald;
 
   @override
   Widget build(BuildContext context) {
@@ -53,8 +54,8 @@ class AddressDemoPage extends StatefulWidget {
     required this.onPresetChanged,
   });
 
-  final _DemoThemePreset preset;
-  final ValueChanged<_DemoThemePreset> onPresetChanged;
+  final DemoThemePreset preset;
+  final ValueChanged<DemoThemePreset> onPresetChanged;
 
   @override
   State<AddressDemoPage> createState() => _AddressDemoPageState();
@@ -104,12 +105,12 @@ class _AddressDemoPageState extends State<AddressDemoPage> {
           style: TextStyle(fontWeight: FontWeight.w700),
         ),
         actions: [
-          PopupMenuButton<_DemoThemePreset>(
+          PopupMenuButton<DemoThemePreset>(
             tooltip: 'Switch Theme',
             icon: const Icon(Icons.palette_outlined),
             initialValue: widget.preset,
             onSelected: widget.onPresetChanged,
-            itemBuilder: (_) => _DemoThemePreset.values
+            itemBuilder: (_) => DemoThemePreset.values
                 .map(
                   (p) => PopupMenuItem(
                     value: p,

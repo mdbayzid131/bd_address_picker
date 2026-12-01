@@ -1,3 +1,9 @@
+## 0.1.1
+
+* Shortened `pubspec.yaml` description to meet pub.dev convention limits.
+* Resolved all static analysis lints (`flutter analyze` reports 0 issues) while preserving compatibility across Flutter versions.
+* Linked live GitHub repository and issue tracker URLs.
+
 ## 0.1.0
 
 * Initial release of `bd_address_picker`.
