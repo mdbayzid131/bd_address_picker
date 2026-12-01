@@ -1,0 +1,24 @@
+name: bd_address_picker
+description: "Offline-first, bilingual (English & Bangla) Bangladesh address picker for Flutter with all 8 divisions, 64 districts, 495 upazilas, 1,368 postal codes, quick search, and customizable UI widgets."
+version: 0.1.0
+repository: https://github.com/mdbayzid131/bd_address_picker
+issue_tracker: https://github.com/mdbayzid131/bd_address_picker/issues
+topics:
+  - bangladesh
+  - address
+  - picker
+  - postal-code
+  - bangla
+
+environment:
+  sdk: ^3.13.5
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
