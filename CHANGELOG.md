@@ -1,3 +1,8 @@
+## 0.1.2
+
+* Added 4 app screenshots and an optimized demo GIF to `README.md`.
+* Configured `screenshots` in `pubspec.yaml` for pub.dev thumbnail and gallery display.
+
 ## 0.1.1
 
 * Shortened `pubspec.yaml` description to meet pub.dev convention limits.
