@@ -7,9 +7,22 @@ void main() {
   group('BdAddressService dataset & queries', () {
     test('has all 8 divisions', () {
       final divisions = BdAddressService.getDivisions();
+      final districts = divisions
+          .expand(
+            (division) => BdAddressService.getDistrictsByDivision(division.id),
+          )
+          .toList();
+      final upazilaCount = districts.fold<int>(
+        0,
+        (count, district) =>
+            count + BdAddressService.getUpazilasByDistrict(district.id).length,
+      );
       expect(divisions.length, 8);
       expect(divisions.any((d) => d.nameEn == 'Dhaka'), isTrue);
       expect(divisions.any((d) => d.nameBn == 'ঢাকা'), isTrue);
+      expect(districts.length, 64);
+      expect(upazilaCount, 539);
+      expect(BdAddressService.getPostalCodes().length, 1342);
     });
 
     test('cascading districts and upazilas return expected counts', () {
@@ -60,6 +73,8 @@ void main() {
         savarBn.any((r) => r.upazila?.nameEn == 'Savar'),
         isTrue,
       );
+      expect(BdAddressService.search('Savar', limit: 0), isEmpty);
+      expect(BdAddressService.matchesQuery('1209', '', '১২০'), isTrue);
     });
   });
 
@@ -77,6 +92,7 @@ void main() {
 
       final restored = BdAddress.fromJson(address.toJson());
       expect(restored, address);
+      expect(hit.displayPath(BdLanguage.bangla), contains('১২০৯'));
     });
 
     test('controller resets dependent fields when parent changes', () {
@@ -97,6 +113,10 @@ void main() {
       expect(controller.value.district, isNull);
       expect(controller.value.upazila, isNull);
       expect(controller.value.postalCode, isNull);
+
+      controller.setStreetAddress('Road 4');
+      controller.setStreetAddress(null);
+      expect(controller.value.streetAddress, isNull);
 
       controller.dispose();
     });

@@ -1,5 +1,5 @@
 /// Offline-first, bilingual (English & বাংলা) Bangladesh address picker
-/// for Flutter with all 8 divisions, 64 districts, 495 upazilas, and 1,368
+/// for Flutter with all 8 divisions, 64 districts, 539 upazilas, and 1,342
 /// postal codes.
 library;
 

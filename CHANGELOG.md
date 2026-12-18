@@ -1,3 +1,10 @@
+## 0.1.3
+
+* Fixed clearing a street address through `BdAddressController`.
+* Fixed zero/negative search limits and Bangla-digit postal-code filtering.
+* Localized postal-code digits in Bangla address paths and picker results.
+* Corrected dataset counts in API documentation.
+
 ## 0.1.2
 
 * Added 4 app screenshots and an optimized demo GIF to `README.md`.

@@ -80,7 +80,10 @@ class BdAddressController extends ValueNotifier<BdAddress> {
   /// Updates the optional street/house address line.
   void setStreetAddress(String? street) {
     if (street == value.streetAddress) return;
-    value = value.copyWith(streetAddress: street);
+    value = value.copyWith(
+      streetAddress: street,
+      clearStreetAddress: street == null,
+    );
   }
 
   /// Applies a [BdAddressSearchResult] (from quick search or postal lookup).

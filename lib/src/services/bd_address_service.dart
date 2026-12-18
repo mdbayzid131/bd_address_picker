@@ -10,8 +10,8 @@ import '../models/bd_upazila.dart';
 
 /// Offline query, lookup, and search service for Bangladesh addresses.
 ///
-/// Provides access to all 8 divisions, 64 districts, 495 upazilas, and
-/// 1,368 postal codes in both English and Bangla without any network calls.
+/// Provides access to all 8 divisions, 64 districts, 539 upazilas, and
+/// 1,342 postal codes in both English and Bangla without any network calls.
 class BdAddressService {
   const BdAddressService._();
 
@@ -127,12 +127,14 @@ class BdAddressService {
   ///
   /// Supports English, Bangla, postal code digits, and common old/new
   /// spelling variants (e.g. `Chittagong` ↔ `Chattogram`).
+  ///
+  /// Returns no results when [limit] is zero or negative.
   static List<BdAddressSearchResult> search(
     String query, {
     int limit = 25,
   }) {
     final trimmed = query.trim();
-    if (trimmed.isEmpty) return const [];
+    if (trimmed.isEmpty || limit <= 0) return const [];
 
     final asciiDigits = _toAsciiDigits(trimmed);
     final isNumeric = RegExp(r'^\d+$').hasMatch(asciiDigits);
@@ -255,7 +257,7 @@ class BdAddressService {
   }
 
   static String _normalize(String input) {
-    var lower = input.toLowerCase().trim().replaceAll("'", '');
+    var lower = _toAsciiDigits(input).toLowerCase().trim().replaceAll("'", '');
     for (final entry in _spellingAliases.entries) {
       if (lower == entry.key || lower.contains(entry.key)) {
         lower = lower.replaceAll(entry.key, entry.value);

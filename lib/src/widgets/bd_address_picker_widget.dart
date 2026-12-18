@@ -189,14 +189,22 @@ class _BdAddressPickerState extends State<BdAddressPicker> {
             items: postalCodes,
             selected: address.postalCode,
             enabled: widget.enabled && address.district != null,
-            labelBuilder: (p) =>
-                '${p.displaySubOffice(widget.language)} (${p.code})',
+            labelBuilder: (p) {
+              final code = widget.language == BdLanguage.bangla
+                  ? BdAddress.toBanglaDigits(p.code)
+                  : p.code;
+              return '${p.displaySubOffice(widget.language)} ($code)';
+            },
             subtitleBuilder: (p) => widget.language == BdLanguage.bangla
                 ? p.thanaBn
                 : p.thanaEn,
             filterBuilder: (p, q) =>
-                p.code.contains(q.trim()) ||
-                BdAddressService.matchesQuery(p.subOfficeEn, p.subOfficeBn, q) ||
+                BdAddressService.matchesQuery(p.code, '', q) ||
+                BdAddressService.matchesQuery(
+                  p.subOfficeEn,
+                  p.subOfficeBn,
+                  q,
+                ) ||
                 BdAddressService.matchesQuery(p.thanaEn, p.thanaBn, q),
             onSelected: _controller.selectPostalCode,
           ),

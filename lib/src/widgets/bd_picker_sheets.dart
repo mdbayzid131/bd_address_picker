@@ -311,8 +311,13 @@ class _QuickSearchModalState extends State<_QuickSearchModal> {
                       separatorBuilder: (_, _) => const Divider(height: 1),
                       itemBuilder: (ctx, index) {
                         final hit = results[index];
+                        final code = hit.postalCode == null
+                            ? null
+                            : widget.language == BdLanguage.bangla
+                                ? BdAddress.toBanglaDigits(hit.postalCode!.code)
+                                : hit.postalCode!.code;
                         final title = hit.postalCode != null
-                            ? '${hit.postalCode!.displaySubOffice(widget.language)} (${hit.postalCode!.code})'
+                            ? '${hit.postalCode!.displaySubOffice(widget.language)} ($code)'
                             : (hit.upazila?.displayName(widget.language) ??
                                 hit.district?.displayName(widget.language) ??
                                 hit.division.displayName(widget.language));

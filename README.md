@@ -44,7 +44,7 @@ Add `bd_address_picker` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  bd_address_picker: ^0.1.0
+  bd_address_picker: ^0.1.3
 ```
 
 Or install via CLI:

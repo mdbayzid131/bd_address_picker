@@ -116,13 +116,16 @@ class BdAddress {
     bool clearDistrict = false,
     bool clearUpazila = false,
     bool clearPostalCode = false,
+    bool clearStreetAddress = false,
   }) {
     return BdAddress(
       division: division ?? this.division,
       district: clearDistrict ? null : (district ?? this.district),
       upazila: clearUpazila ? null : (upazila ?? this.upazila),
       postalCode: clearPostalCode ? null : (postalCode ?? this.postalCode),
-      streetAddress: streetAddress ?? this.streetAddress,
+      streetAddress: clearStreetAddress
+          ? null
+          : (streetAddress ?? this.streetAddress),
     );
   }
 
@@ -191,9 +194,10 @@ class BdAddressSearchResult {
     if (district != null) segments.add(district!.displayName(language));
     if (upazila != null) segments.add(upazila!.displayName(language));
     if (postalCode != null) {
-      segments.add(
-        '${postalCode!.displaySubOffice(language)} (${postalCode!.code})',
-      );
+      final code = language == BdLanguage.bangla
+          ? BdAddress.toBanglaDigits(postalCode!.code)
+          : postalCode!.code;
+      segments.add('${postalCode!.displaySubOffice(language)} ($code)');
     }
     return segments.join(' › ');
   }
